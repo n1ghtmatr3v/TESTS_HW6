@@ -1,0 +1,2042 @@
+Итоговый код возврата: 1
+
+$ bandit -r tests
+Код возврата: 1
+
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.14.10
+Run started:2026-12-13 17:09:40.612732+00:00
+
+Test results:
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: tests/ru/hse/client/TestServerClientSystem.py:5:0
+4	from pathlib import Path
+5	from subprocess import PIPE, Popen, TimeoutExpired
+6	from uuid import uuid4
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: tests/ru/hse/client/TestServerClientSystem.py:70:13
+69	
+70	        with Popen(
+71	            [str(Path(java).resolve()), "-jar", jar_path.name],
+72	            cwd=server_dir,
+73	            stdin=PIPE,
+74	            text=True,
+75	        ) as process:
+76	            try:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerClientSystem.py:89:8
+88	
+89	        assert account is not None
+90	        assert account.active_session is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerClientSystem.py:90:8
+89	        assert account is not None
+90	        assert account.active_session is not None
+91	        self.client.logout(account)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerClientSystem.py:100:8
+99	
+100	        assert account is not None
+101	        assert account.active_session is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerClientSystem.py:101:8
+100	        assert account is not None
+101	        assert account.active_session is not None
+102	        self.client.logout(account)
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:19:27
+18	        correct_login = "user"
+19	        correct_password = "somePassword"
+20	        correct_session = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:34:8
+33	        # assert
+34	        assert account is not None, "Account is null after succeed login"
+35	        assert account.active_session == correct_session, "Account session is incorrect"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:35:8
+34	        assert account is not None, "Account is null after succeed login"
+35	        assert account.active_session == correct_session, "Account session is incorrect"
+36	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:36:8
+35	        assert account.active_session == correct_session, "Account session is incorrect"
+36	        assert (
+37	            len(account_manager.get_exceptions()) == 0
+38	        ), "Exceptions should be empty after successful login"
+39	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'wrongPassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:43:29
+42	        correct_login = "user"
+43	        incorrect_password = "wrongPassword"
+44	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:63:8
+62	        # assert
+63	        assert (
+64	            account is None
+65	        ), "Account is not null after login with invalid credentials"
+66	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:66:8
+65	        ), "Account is not null after login with invalid credentials"
+66	        assert (
+67	            len(exceptions) == 1
+68	        ), "AccountManager contains 0 or >1 exceptions after incorrect credentials login"
+69	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:72:12
+71	            response = exc.response
+72	            assert (
+73	                response.code == OperationResponse.NO_USER_INCORRECT_PASSWORD
+74	            ), "Response code is not INCORRECT CREDENTIALS after incorrect credentials call for login"
+75	            assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:75:12
+74	            ), "Response code is not INCORRECT CREDENTIALS after incorrect credentials call for login"
+75	            assert (
+76	                response.body is None
+77	            ), "Response body is not null after incorrect credentials call of login"
+78	        else:
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:86:29
+85	        correct_login = "user"
+86	        incorrect_password = "somePassword"
+87	        correct_session = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:102:8
+101	
+102	        assert (
+103	            account is None
+104	        ), "Account не должен быть создан при уже существующей авторизации"
+105	        assert len(exceptions) == 1, "Количество ошибок должно быть ровно 1"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:105:8
+104	        ), "Account не должен быть создан при уже существующей авторизации"
+105	        assert len(exceptions) == 1, "Количество ошибок должно быть ровно 1"
+106	        assert isinstance(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:106:8
+105	        assert len(exceptions) == 1, "Количество ошибок должно быть ровно 1"
+106	        assert isinstance(
+107	            exc, OperationException
+108	        ), "Исключение должно быть типа OperationException"
+109	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:109:8
+108	        ), "Исключение должно быть типа OperationException"
+109	        assert (
+110	            exc.response.body == correct_session
+111	        ), f"Session_id в ответе отличается от {correct_session}"
+112	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:112:8
+111	        ), f"Session_id в ответе отличается от {correct_session}"
+112	        assert (
+113	            exc.response.code == OperationResponse.ALREADY_LOGGED
+114	        ), "Неверный код ошибки ALREADY_LOGGED"
+115	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:119:29
+118	        correct_login = "user"
+119	        incorrect_password = "somePassword"
+120	        correct_session = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:137:8
+136	
+137	        assert (
+138	            account is None
+139	        ), "Account is not null after already logged state from local cache for login"
+140	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:140:8
+139	        ), "Account is not null after already logged state from local cache for login"
+140	        assert (
+141	            len(exceptions) == 1
+142	        ), "AccountManager contains 0 or >1 errors after already logged state from local cache for login"
+143	        assert isinstance(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:143:8
+142	        ), "AccountManager contains 0 or >1 errors after already logged state from local cache for login"
+143	        assert isinstance(
+144	            exc, OperationException
+145	        ), "Response is null after already logged state from local cache for login"
+146	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:146:8
+145	        ), "Response is null after already logged state from local cache for login"
+146	        assert (
+147	            exc.response.body == correct_session
+148	        ), "Response body is equal to already logged session after already logged state from local cache for login"
+149	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:149:8
+148	        ), "Response body is equal to already logged session after already logged state from local cache for login"
+149	        assert (
+150	            exc.response.code == OperationResponse.ALREADY_LOGGED
+151	        ), "Response code is not ALREADY LOGGED after already logged state from local cache for login"
+152	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:157:27
+156	        correct_login = "user"
+157	        correct_password = "somePassword"
+158	        correct_session = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:176:8
+175	        # assert
+176	        assert (
+177	            logout_result is True
+178	        ), "False returned after succeed call of logout on correct state and credentials"
+179	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:179:8
+178	        ), "False returned after succeed call of logout on correct state and credentials"
+179	        assert (
+180	            len(account_manager.get_exceptions()) == 0
+181	        ), "Exceptions happens during succeed call of logout on correct state and credentials"
+182	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:186:27
+185	        correct_login = "user"
+186	        correct_password = "somePassword"
+187	        correct_session = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:206:8
+205	        # assert
+206	        assert (
+207	            logout_result is False
+208	        ), "Logout result is true for not_logged code from remote server during logout"
+209	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:209:8
+208	        ), "Logout result is true for not_logged code from remote server during logout"
+209	        assert (
+210	            len(account_manager.get_exceptions()) == 1
+211	        ), "There are 0 or >1 exceptions for not_logged code from remote server during logout"
+212	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:212:8
+211	        ), "There are 0 or >1 exceptions for not_logged code from remote server during logout"
+212	        assert (
+213	            exc.response is not None
+214	        ), "Response is null for not_logged code from remote server during logout"
+215	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:215:8
+214	        ), "Response is null for not_logged code from remote server during logout"
+215	        assert (
+216	            exc.response.body is None
+217	        ), "Response body is null for NOT LOGGED not_logged code from remote server during logout"
+218	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:218:8
+217	        ), "Response body is null for NOT LOGGED not_logged code from remote server during logout"
+218	        assert (
+219	            exc.response.code == OperationResponse.NOT_LOGGED
+220	        ), "Response code is not NOT LOGGED not_logged code from remote server during logout"
+221	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:225:27
+224	        correct_login = "user"
+225	        correct_password = "somePassword"
+226	        correct_session = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:246:8
+245	        # assert
+246	        assert (
+247	            logout_result is False
+248	        ), "Logout result is true for logout call with no account in cache"
+249	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:249:8
+248	        ), "Logout result is true for logout call with no account in cache"
+249	        assert (
+250	            len(account_manager.get_exceptions()) == 1
+251	        ), "There are 0 or >1 exceptions for logout call with no account in cache"
+252	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:252:8
+251	        ), "There are 0 or >1 exceptions for logout call with no account in cache"
+252	        assert (
+253	            exc.response is not None
+254	        ), "Response is null for logout call with no account in cache"
+255	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:255:8
+254	        ), "Response is null for logout call with no account in cache"
+255	        assert (
+256	            exc.response.body is None
+257	        ), "Response body is not null for logout call with no account in cache"
+258	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:258:8
+257	        ), "Response body is not null for logout call with no account in cache"
+258	        assert (
+259	            exc.response.code == OperationResponse.NOT_LOGGED
+260	        ), "Response code is not NOT LOGGED for logout call with no account in cache"
+261	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:270:8
+269	        exc = excinfo.value
+270	        assert (
+271	            exc is not None
+272	        ), "Exception is null after account manager init with first null argument"
+273	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:273:8
+272	        ), "Exception is null after account manager init with first null argument"
+273	        assert (
+274	            exc.response is not None
+275	        ), "Exception response is null after account manager init with first null argument"
+276	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:276:8
+275	        ), "Exception response is null after account manager init with first null argument"
+276	        assert (
+277	            exc.response.code == OperationResponse.NULL_ARGUMENT
+278	        ), "Exception response code is not NULL ARGUMENT after account manager init with first null argument"
+279	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:279:8
+278	        ), "Exception response code is not NULL ARGUMENT after account manager init with first null argument"
+279	        assert (
+280	            exc.response.body is None
+281	        ), "Exception response body is not null after account manager init with first null argument"
+282	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:290:8
+289	        exc = excinfo.value
+290	        assert (
+291	            exc is not None
+292	        ), "Exception is null after account manager init with second null argument"
+293	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:293:8
+292	        ), "Exception is null after account manager init with second null argument"
+293	        assert (
+294	            exc.response is not None
+295	        ), "Exception response is null after account manager init with second null argument"
+296	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:296:8
+295	        ), "Exception response is null after account manager init with second null argument"
+296	        assert (
+297	            exc.response.code == OperationResponse.NULL_ARGUMENT
+298	        ), "Exception response code is not NULL ARGUMENT after account manager init with second null argument"
+299	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:299:8
+298	        ), "Exception response code is not NULL ARGUMENT after account manager init with second null argument"
+299	        assert (
+300	            exc.response.body is None
+301	        ), "Exception response body is not null after account manager init with second null argument"
+302	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:310:8
+309	        exc = excinfo.value
+310	        assert (
+311	            exc is not None
+312	        ), "Exception is null after account manager init with both null arguments"
+313	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:313:8
+312	        ), "Exception is null after account manager init with both null arguments"
+313	        assert (
+314	            exc.response is not None
+315	        ), "Exception response is null after account manager init with both null arguments"
+316	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:316:8
+315	        ), "Exception response is null after account manager init with both null arguments"
+316	        assert (
+317	            exc.response.code == OperationResponse.NULL_ARGUMENT
+318	        ), "Exception response code is not NULL ARGUMENT after account manager init with both null arguments"
+319	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:319:8
+318	        ), "Exception response code is not NULL ARGUMENT after account manager init with both null arguments"
+319	        assert (
+320	            exc.response.body is None
+321	        ), "Exception response body is not null after account manager init with both null arguments"
+322	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:333:8
+332	        # Assert
+333	        assert (
+334	            account is None
+335	        ), "Account is not null after login call with first null argument"
+336	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:336:8
+335	        ), "Account is not null after login call with first null argument"
+336	        assert (
+337	            len(exceptions) == 1
+338	        ), "There are 0 or >1 exceptions after login call with first null argument"
+339	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:339:8
+338	        ), "There are 0 or >1 exceptions after login call with first null argument"
+339	        assert (
+340	            exc.response is not None
+341	        ), "Exception response is null after login call with first null argument"
+342	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:342:8
+341	        ), "Exception response is null after login call with first null argument"
+342	        assert (
+343	            exc.response.code == OperationResponse.NULL_ARGUMENT
+344	        ), "Exception response code is not NULL ARGUMENT after login call with first null argument"
+345	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:345:8
+344	        ), "Exception response code is not NULL ARGUMENT after login call with first null argument"
+345	        assert (
+346	            exc.response.body is None
+347	        ), "Exception response body is not null after login call with first null argument"
+348	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:359:8
+358	        # assert
+359	        assert (
+360	            account is None
+361	        ), "Account is not null after login call with second null argument"
+362	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:362:8
+361	        ), "Account is not null after login call with second null argument"
+362	        assert (
+363	            len(exceptions) == 1
+364	        ), "There are 0 or >1 exceptions after login call with second null argument"
+365	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:365:8
+364	        ), "There are 0 or >1 exceptions after login call with second null argument"
+365	        assert (
+366	            exc.response is not None
+367	        ), "Exception response is null after login call with second null argument"
+368	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:368:8
+367	        ), "Exception response is null after login call with second null argument"
+368	        assert (
+369	            exc.response.code == OperationResponse.NULL_ARGUMENT
+370	        ), "Exception response code is not NULL ARGUMENT after login call with second null argument"
+371	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:371:8
+370	        ), "Exception response code is not NULL ARGUMENT after login call with second null argument"
+371	        assert (
+372	            exc.response.body is None
+373	        ), "Exception response body is not null after login call with second null argument"
+374	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:385:8
+384	        # assert
+385	        assert (
+386	            not logout_result
+387	        ), "Logout result is true after logout call with null argument"
+388	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:388:8
+387	        ), "Logout result is true after logout call with null argument"
+388	        assert (
+389	            len(exceptions) == 1
+390	        ), "There are 0 or >1 exceptions after logout call with null argument"
+391	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:391:8
+390	        ), "There are 0 or >1 exceptions after logout call with null argument"
+391	        assert (
+392	            exc.response is not None
+393	        ), "Exception response is null after logout call with null argument"
+394	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:394:8
+393	        ), "Exception response is null after logout call with null argument"
+394	        assert (
+395	            exc.response.code == OperationResponse.NULL_ARGUMENT
+396	        ), "Exception response code is not NULL ARGUMENT after logout call with null argument"
+397	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:397:8
+396	        ), "Exception response code is not NULL ARGUMENT after logout call with null argument"
+397	        assert (
+398	            exc.response.body is None
+399	        ), "Exception response body is not null after logout call with null argument"
+400	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:404:27
+403	        correct_login = "user"
+404	        correct_password = "somePassword"
+405	        correct_session = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:427:8
+426	        # assert
+427	        assert (
+428	            not logout_result
+429	        ), "logout result is true for logout call with server answer INCORRECT SESSION"
+430	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:430:8
+429	        ), "logout result is true for logout call with server answer INCORRECT SESSION"
+430	        assert (
+431	            len(exceptions) == 1
+432	        ), "There are 0 or >1 exceptions for logout call with server answer INCORRECT SESSION"
+433	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:433:8
+432	        ), "There are 0 or >1 exceptions for logout call with server answer INCORRECT SESSION"
+433	        assert (
+434	            exc.response is not None
+435	        ), "Exception response is null for logout call with server answer INCORRECT SESSION"
+436	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:436:8
+435	        ), "Exception response is null for logout call with server answer INCORRECT SESSION"
+436	        assert (
+437	            exc.response.code == OperationResponse.INCORRECT_SESSION
+438	        ), "Exception response code is not INCORRECT SESSION for logout call with server answer INCORRECT SESSION"
+439	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:439:8
+438	        ), "Exception response code is not INCORRECT SESSION for logout call with server answer INCORRECT SESSION"
+439	        assert (
+440	            exc.response.body is None
+441	        ), "Exception response body is not null for logout call with server answer INCORRECT SESSION"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:27:8
+26	        # assert
+27	        assert (
+28	            response is not None
+29	        ), "Deposit function return is null for connection error"
+30	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:30:8
+29	        ), "Deposit function return is null for connection error"
+30	        assert (
+31	            response.code == OperationResponse.CONNECTION_ERROR
+32	        ), "Error code incorrect during deposit"
+33	        assert response.body is None, "Body should be null for connection error"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:33:8
+32	        ), "Error code incorrect during deposit"
+33	        assert response.body is None, "Body should be null for connection error"
+34	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:55:8
+54	        # assert
+55	        assert response is not None, "Response is null for correct deposit"
+56	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:56:8
+55	        assert response is not None, "Response is null for correct deposit"
+56	        assert (
+57	            response.code == OperationResponse.SUCCEED
+58	        ), "Response code is not succeed for correct deposit"
+59	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:59:8
+58	        ), "Response code is not succeed for correct deposit"
+59	        assert (
+60	            response.body is not None
+61	        ), "Response data field is null for correct deposit"
+62	        assert isinstance(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:62:8
+61	        ), "Response data field is null for correct deposit"
+62	        assert isinstance(
+63	            response.body, float
+64	        ), "Response data field value has incorrect type for correct deposit"
+65	        assert math.isclose(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:65:8
+64	        ), "Response data field value has incorrect type for correct deposit"
+65	        assert math.isclose(
+66	            response.body, delta_correct, rel_tol=1e-3
+67	        ), "Returned balance after correct deposit is not equal to value added by deposit"
+68	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:96:8
+95	        code_message = OperationResponse.code_to_error_message(exception_code)
+96	        assert (
+97	            response is not None
+98	        ), f"Response is null on deposit with system code({code_message})"
+99	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:99:8
+98	        ), f"Response is null on deposit with system code({code_message})"
+99	        assert (
+100	            response.code == exception_code
+101	        ), f"Response return value is not expected system code for incorrect deposit ({code_message})"
+102	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:102:8
+101	        ), f"Response return value is not expected system code for incorrect deposit ({code_message})"
+102	        assert (
+103	            response.body is None
+104	        ), f"Reponse data field is not null for server code where it needs to be so({code_message})"
+105	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:118:8
+117	        # assert
+118	        assert (
+119	            response is not None
+120	        ), "Response is not null for withdraw on not connected account"
+121	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:121:8
+120	        ), "Response is not null for withdraw on not connected account"
+121	        assert (
+122	            response.code == OperationResponse.CONNECTION_ERROR
+123	        ), "Response code is not connection error for not connected account and withdraw call"
+124	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:124:8
+123	        ), "Response code is not connection error for not connected account and withdraw call"
+124	        assert (
+125	            response.body is None
+126	        ), "Response code is not null for withdraw on not connected account"
+127	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:149:8
+148	        # Assert
+149	        assert response is not None, "Response is null for too-much call on withdraw"
+150	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:150:8
+149	        assert response is not None, "Response is null for too-much call on withdraw"
+150	        assert (
+151	            response.code == OperationResponse.NO_MONEY
+152	        ), "Response code is not NO_MONEY for too-much withdraw call"
+153	        assert math.isclose(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:153:8
+152	        ), "Response code is not NO_MONEY for too-much withdraw call"
+153	        assert math.isclose(
+154	            response.body, init_balance, rel_tol=1e-3
+155	        ), "Response data is not a start balance for NO_MONEY on too-much withdraw"
+156	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:184:8
+183	        # assert
+184	        assert response is not None, "Response is null for correct withdraw"
+185	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:185:8
+184	        assert response is not None, "Response is null for correct withdraw"
+185	        assert (
+186	            response.code == OperationResponse.SUCCEED
+187	        ), "Response code is not Succeed for correct withdraw"
+188	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:188:8
+187	        ), "Response code is not Succeed for correct withdraw"
+188	        assert (
+189	            response.body is not None
+190	        ), "Response data is null when it needs to be not-null for correct withdraw"
+191	        assert isinstance(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:191:8
+190	        ), "Response data is null when it needs to be not-null for correct withdraw"
+191	        assert isinstance(
+192	            response.body, float
+193	        ), "Response data type is not Double as expected for correct withdraw"
+194	        assert math.isclose(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:194:8
+193	        ), "Response data type is not Double as expected for correct withdraw"
+194	        assert math.isclose(
+195	            response.body, delta_correct_deposit - delta_correct_withdraw, rel_tol=1e-3
+196	        ), "Withdraw result is not equal to deposit-withdraw for correct withdraw"
+197	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:224:8
+223	        # assert
+224	        assert (
+225	            response is not None
+226	        ), f"Response is null for withdraw with server code ({OperationResponse.code_to_error_message(exception_code)})"
+227	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:227:8
+226	        ), f"Response is null for withdraw with server code ({OperationResponse.code_to_error_message(exception_code)})"
+227	        assert (
+228	            response.code == exception_code
+229	        ), f"Response code is not equal to server code for withdraw with server code ({OperationResponse.code_to_error_message(exception_code)})"
+230	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:230:8
+229	        ), f"Response code is not equal to server code for withdraw with server code ({OperationResponse.code_to_error_message(exception_code)})"
+230	        assert (
+231	            response.body is None
+232	        ), f"Withdraw result body not null for server code {OperationResponse.code_to_error_message(exception_code)}"
+233	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:245:8
+244	        # assert
+245	        assert (
+246	            response is not None
+247	        ), "Response is null for getBalance on not connected account"
+248	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:248:8
+247	        ), "Response is null for getBalance on not connected account"
+248	        assert (
+249	            response.code == OperationResponse.CONNECTION_ERROR
+250	        ), f"Expected CONNECTION_ERROR but got Connection error in getBalance test"
+251	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:251:8
+250	        ), f"Expected CONNECTION_ERROR but got Connection error in getBalance test"
+251	        assert (
+252	            response.body is None
+253	        ), "Response data body should be None when no dataSource initialized"
+254	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:274:8
+273	
+274	        assert response is not None, "Response is null for correct getBalance"
+275	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:275:8
+274	        assert response is not None, "Response is null for correct getBalance"
+275	        assert (
+276	            response.code == OperationResponse.SUCCEED
+277	        ), "Response code is not succeed for correct getBalance"
+278	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:278:8
+277	        ), "Response code is not succeed for correct getBalance"
+278	        assert (
+279	            response.body is not None
+280	        ), "Response data is null where it needs to be not null for correct getBalance"
+281	        assert isinstance(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:281:8
+280	        ), "Response data is null where it needs to be not null for correct getBalance"
+281	        assert isinstance(
+282	            response.body, float
+283	        ), "Response data have incorrect type for correct getBalance"
+284	        assert math.isclose(
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:284:8
+283	        ), "Response data have incorrect type for correct getBalance"
+284	        assert math.isclose(
+285	            response.body, init_balance, rel_tol=1e-3
+286	        ), "Response data is not equal to balance according to correct getBalance"
+287	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:314:8
+313	        # assert
+314	        assert (
+315	            response is not None
+316	        ), f"Response is null for getBalance with server code {OperationResponse.code_to_error_message(exception_code)}"
+317	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:317:8
+316	        ), f"Response is null for getBalance with server code {OperationResponse.code_to_error_message(exception_code)}"
+317	        assert (
+318	            response.code == exception_code
+319	        ), f"Response code is not equal to server code for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})"
+320	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:320:8
+319	        ), f"Response code is not equal to server code for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})"
+320	        assert (
+321	            response.body is None
+322	        ), f"Response data is not null for getBalance with server code ({OperationResponse.code_to_error_message(exception_code)})"
+323	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessAccountModuleData.py:332:8
+331	        # assert
+332	        assert (
+333	            correct_login == account.get_login()
+334	        ), "account login is not equal to passed throw constructor"
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:20:27
+19	        correct_login = "someLogin"
+20	        correct_password = "somePassword"
+21	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:35:8
+34	        # assert
+35	        assert account is not None, "Account is null after succeed login"
+36	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:36:8
+35	        assert account is not None, "Account is null after succeed login"
+36	        assert (
+37	            account.active_session == session_id
+38	        ), "Active session incorrect after correct login"
+39	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:51:27
+50	        correct_login = "someLogin"
+51	        correct_password = "somePassword"
+52	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:67:8
+66	        # assert
+67	        assert (
+68	            excinfo.value.response.code == exception_code
+69	        ), "Exception code is not relevant to server answer"
+70	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:74:27
+73	        correct_login = "someLogin"
+74	        correct_password = "somePassword"
+75	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:97:8
+96	        # assert
+97	        assert (
+98	            a is not None
+99	        ), "Login - logout - login sequence needs to be succeed but it is not"
+100	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:104:27
+103	        correct_login = "someLogin"
+104	        correct_password = "somePassword"
+105	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:127:8
+126	        exc = excinfo.value
+127	        assert (
+128	            exc.response.code == OperationResponse.ALREADY_LOGGED
+129	        ), "Logout failed after succeed local login"
+130	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:134:27
+133	        correct_login = "someLogin"
+134	        correct_password = "somePassword"
+135	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:156:8
+155	        # assert
+156	        assert (
+157	            exc is not None
+158	        ), "server returned not logged logout is not resulted by non-empty exeption"
+159	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:159:8
+158	        ), "server returned not logged logout is not resulted by non-empty exeption"
+159	        assert (
+160	            exc.response is not None
+161	        ), "server returned not logged logout causes null response"
+162	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:162:8
+161	        ), "server returned not logged logout causes null response"
+162	        assert (
+163	            exc.response.code == OperationResponse.NOT_LOGGED
+164	        ), "server returned not logged logout causes non NOT LOGGER return code"
+165	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:181:8
+180	        exc = exc_info.value
+181	        assert (
+182	            exc is not None
+183	        ), "not logged logout is not resulted by non-empty exeption"
+184	        assert exc.response is not None, "not logged logout causes null response"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:184:8
+183	        ), "not logged logout is not resulted by non-empty exeption"
+184	        assert exc.response is not None, "not logged logout causes null response"
+185	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:185:8
+184	        assert exc.response is not None, "not logged logout causes null response"
+185	        assert (
+186	            exc.response.code == OperationResponse.NOT_LOGGED
+187	        ), "not logged logout causes non NOT LOGGER return code"
+188	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:192:27
+191	        correct_login = "someLogin"
+192	        correct_password = "somePassword"
+193	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:211:8
+210	        # assert
+211	        assert result is True, "Logout not succeed but it tends to be so"
+212	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:223:27
+222	        correct_login = "someLogin"
+223	        correct_password = "somePassword"
+224	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:244:8
+243	        exc = exc_info.value
+244	        assert (
+245	            exc.response is not None
+246	        ), "Exception responce object is null after incorrect login"
+247	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:247:8
+246	        ), "Exception responce object is null after incorrect login"
+247	        assert (
+248	            exc.response.code == exception_code
+249	        ), "Exception code is not relevant to server answer"
+250	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:254:27
+253	        correct_login = "someLogin"
+254	        correct_password = "somePassword"
+255	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:278:8
+277	        # assert
+278	        assert (
+279	            exc is not None
+280	        ), "second attempt logout is not resulted by non-empty exeption"
+281	        assert exc.response is not None, "second attempt logout causes null response"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:281:8
+280	        ), "second attempt logout is not resulted by non-empty exeption"
+281	        assert exc.response is not None, "second attempt logout causes null response"
+282	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:282:8
+281	        assert exc.response is not None, "second attempt logout causes null response"
+282	        assert (
+283	            exc.response.code == OperationResponse.NOT_LOGGED
+284	        ), "second attempt logout causes non NOT LOGGER return code"
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:19:27
+18	        correct_login = "someLogin"
+19	        correct_password = "somePassword"
+20	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:37:8
+36	
+37	        assert start_balance == ret_balance, "Start balance not equal to expected one"
+38	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:42:27
+41	        correct_login = "someLogin"
+42	        correct_password = "somePassword"
+43	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:70:8
+69	
+70	        assert (
+71	            exc.response is not None
+72	        ), "Exception responce is null during incorrect getBalance"
+73	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:73:8
+72	        ), "Exception responce is null during incorrect getBalance"
+73	        assert (
+74	            exc.response.code == OperationResponse.NOT_LOGGED
+75	        ), "Exception code is not relevant to server answer during incorrect getBalance"
+76	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:88:27
+87	        correct_login = "someLogin"
+88	        correct_password = "somePassword"
+89	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:113:8
+112	        error_message = OperationResponse.code_to_error_message(exception_code)
+113	        assert (
+114	            exc.response is not None
+115	        ), f"Exception responce is null during exceptio({error_message}) on getBalance"
+116	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:116:8
+115	        ), f"Exception responce is null during exceptio({error_message}) on getBalance"
+116	        assert (
+117	            exc.response.code == exception_code
+118	        ), f"Exception code is not relevant to server answer during exceptio({error_message}) on getBalance"
+119	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:123:27
+122	        correct_login = "someLogin"
+123	        correct_password = "somePassword"
+124	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:143:8
+142	        # assert
+143	        assert (
+144	            ret_balance == delta_correct_deposit
+145	        ), "returned balance after correct deposit not equal to expected one"
+146	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:150:27
+149	        correct_login = "someLogin"
+150	        correct_password = "somePassword"
+151	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:173:8
+172	        # assert
+173	        assert (
+174	            ret_balance == delta_correct_deposit
+175	        ), "getBalance after correct deposit not equal to expected one"
+176	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:180:27
+179	        correct_login = "someLogin"
+180	        correct_password = "somePassword"
+181	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:210:8
+209	        # assert
+210	        assert (
+211	            exc.response is not None
+212	        ), "Exception responce is null for exception on incorrect deposit"
+213	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:213:8
+212	        ), "Exception responce is null for exception on incorrect deposit"
+213	        assert (
+214	            exc.response.code == OperationResponse.NOT_LOGGED
+215	        ), "Exception code is not relevant to server answer for exception on incorrect deposit"
+216	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:220:27
+219	        correct_login = "someLogin"
+220	        correct_password = "somePassword"
+221	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:258:8
+257	        # assert
+258	        assert (
+259	            start_balance == balance_after
+260	        ), "After not logged deposit balance was changed"
+261	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:273:27
+272	        correct_login = "someLogin"
+273	        correct_password = "somePassword"
+274	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:295:8
+294	        # assert
+295	        assert (
+296	            exception_code == exc.response.code
+297	        ), "Exception code is not relevant to server answer"
+298	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:310:27
+309	        correct_login = "someLogin"
+310	        correct_password = "somePassword"
+311	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:342:8
+341	        # assert
+342	        assert (
+343	            start_balance == balance_after_deposit
+344	        ), "After unsucceed not logged deposit balance was changed"
+345	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:349:27
+348	        correct_login = "someLogin"
+349	        correct_password = "somePassword"
+350	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:372:8
+371	        # assert
+372	        assert (
+373	            exception.response is not None
+374	        ), "Response is null for no-money call of withdraw"
+375	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:375:8
+374	        ), "Response is null for no-money call of withdraw"
+375	        assert (
+376	            exception.response.code == OperationResponse.NO_MONEY
+377	        ), "Return code is not NO MONEY for no-money call of withdraw"
+378	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:378:8
+377	        ), "Return code is not NO MONEY for no-money call of withdraw"
+378	        assert (
+379	            exception.response.body == initial_balance
+380	        ), "Response body does not contain initial balance for no-money call of withdraw"
+381	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:385:27
+384	        correct_login = "someLogin"
+385	        correct_password = "somePassword"
+386	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:410:8
+409	        # assert
+410	        assert (
+411	            actual_balance == deposit_amount - withdraw_amount
+412	        ), "Incorrect balance after successful withdraw"
+413	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:417:27
+416	        correct_login = "someLogin"
+417	        correct_password = "somePassword"
+418	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:445:8
+444	
+445	        assert ret_balance == (
+446	            delta_deposit - delta_withdraw
+447	        ), "getBalance after correct withdraw not equal to expected one"
+448	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:452:27
+451	        correct_login = "someLogin"
+452	        correct_password = "somePassword"
+453	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:480:8
+479	        # assert
+480	        assert (
+481	            exc.response is not None
+482	        ), 'Exception responce is null after exception("+OperationResponse.codeToErrorMessage(OperationResponse.NOT_LOGGED)+") for withdraw'
+483	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:483:8
+482	        ), 'Exception responce is null after exception("+OperationResponse.codeToErrorMessage(OperationResponse.NOT_LOGGED)+") for withdraw'
+483	        assert (
+484	            exc.response.code == OperationResponse.NOT_LOGGED
+485	        ), 'Exception code is not relevant to server answer after exception("+OperationResponse.codeToErrorMessage(OperationResponse.NOT_LOGGED)+") for withdraw'
+486	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:490:27
+489	        correct_login = "someLogin"
+490	        correct_password = "somePassword"
+491	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:526:8
+525	        # assert
+526	        assert (
+527	            balance_after == start_balance
+528	        ), "After not logged withdraw balance was changed"
+529	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:541:27
+540	        correct_login = "someLogin"
+541	        correct_password = "somePassword"
+542	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:563:8
+562	        # assert
+563	        assert (
+564	            exc.response is not None
+565	        ), f"Exception response is null for withdraw after server code({OperationResponse.code_to_error_message(exception_code)})"
+566	        assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:566:8
+565	        ), f"Exception response is null for withdraw after server code({OperationResponse.code_to_error_message(exception_code)})"
+566	        assert (
+567	            exc.response.code == exception_code
+568	        ), f"Exception code is not relevant to server answer for withdraw after server code({OperationResponse.code_to_error_message(exception_code)})"
+569	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b105_hardcoded_password_string.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:581:27
+580	        correct_login = "someLogin"
+581	        correct_password = "somePassword"
+582	        session_id = 1
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerlessClientIntegrationData.py:613:8
+612	        # assert
+613	        assert (
+614	            balance_after_withdraw == start_balance
+615	        ), "After not logged withdraw the balance was changed"
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 1294
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 176
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 32
+		High: 144
+Files skipped (0):

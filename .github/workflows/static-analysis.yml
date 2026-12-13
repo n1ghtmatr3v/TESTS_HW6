@@ -1,0 +1,44 @@
+name: Static analysis and tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Set up Java for the system tests
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install project dependencies and analyzers
+        run: |
+          python -m pip install setuptools==80.9.0
+          python -m pip install --no-build-isolation -r requirements.txt -r requirements-ci.txt
+
+      - name: Run static analysis and pytest in order
+        run: python scripts/static_analysis.py
+
+      - name: Upload the factual report
+        uses: actions/upload-artifact@v7
+        with:
+          name: static-analysis-report
+          path: static-analysis-report.md
+          if-no-files-found: error
